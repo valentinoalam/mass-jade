@@ -5,19 +5,17 @@ import { useSearchParams } from 'next/navigation';
 import { signIn } from "next-auth/react";
 import { useForm, UseFormReturn } from "react-hook-form";
 
-// Placeholder components until the actual components are created
-const PersonalInfo = ({ form }: StepComponentProps) => <div>Personal Info Component</div>;
-const AddressInfo = ({ form }: StepComponentProps) => <div>Address Info Component</div>;
-const ContactInfo = ({ form }: StepComponentProps) => <div>Contact Info Component</div>;
-const FamilyInfo = ({ form }: StepComponentProps) => <div>Family Info Component</div>;
-const PlanInfo = ({ form }: StepComponentProps) => <div>Plan Info Component</div>;
-const TermsInfo = ({ form }: StepComponentProps) => <div>Terms Info Component</div>;
-const StepIndicator = ({ steps, currentStep }: { steps: any[]; currentStep: number }) => <div>Step Indicator</div>;
-const clearAllCache = () => {};
-type Regional = { propinsi: string; kabupaten: string; kecamatan: string; kelurahan: string; };
+import { PersonalInfo } from "@/components/itikaf/steps/PersonalInfo";
+import { AddressInfo, clearAllCache, Regional } from "@/components/itikaf/steps/AddressInfo";
+import { ContactInfo } from "@/components/itikaf/steps/ContactInfo";
+import { FamilyInfo } from "@/components/itikaf/steps/FamilyInfo";
+import { PlanInfo } from "@/components/itikaf/steps/PlanInfo";
+import { TermsInfo } from "@/components/itikaf/steps/TermsInfo";
+import { StepIndicator } from "@/components/itikaf/StepIndicator";
 import { Button } from "@repo/ui/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@repo/ui/components/ui/card";
 // import { addressSchema, contactSchema, familySchema, personalInfoSchema, planSchema, registrationSchema, termsSchema, type RegistrationFormData } from "@/lib/validations/form";
+import { z } from "zod";
 
 // Temporary schemas until the validation file is created
 const personalInfoSchema = z.object({ nama: z.string(), email: z.string() });
@@ -38,7 +36,6 @@ const registrationSchema = z.object({
 });
 type RegistrationFormData = z.infer<typeof registrationSchema>;
 import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
 
 import { Progress } from "@repo/ui/components/ui/progress";
 import { CheckCircle2 } from "lucide-react";
